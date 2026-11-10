@@ -2,7 +2,21 @@
 
 chatluna的搜索插件集成，支持大部分主流搜索服务。
 
+> [!IMPORTANT]
+> 本插件与 ChatLuna 内置的 `@chatluna/tool-web`（官方默认启用）定位相同，两者都注册 `web_search` 工具，同时启用会因重名导致其中一方加载失败，请按需二选一。改用本插件时，在插件管理中停用 `tool-web`，它的后端 `@chatluna/search` 与 `@chatluna/search-deepseek` 此时也不再起作用，可一并停用。
+
 给模型提供一个统一的 `web_search` 工具。你在配置里按顺序添加搜索服务，搜索时依次尝试：前一个出错、超时或没有结果，就自动换下一个。
+
+## 与内置插件的取舍
+
+两套方案各有侧重：
+
+| | 内置 `tool-web` + `search` | omsearch |
+| --- | --- | --- |
+| 搜索来源 | 对话模型自带的联网搜索、联网搜索模型、DeepSeek | 15 个搜索 API，含国内服务与免 Key 的 SearXNG / DuckDuckGo |
+| 特色 | 内置“今天日期、遇到生词先搜索”的系统提示；每轮次数上限；专用权限 `web:search` | 多服务、多 Key 回退链；`recency` 时间过滤；不额外调用模型 |
+
+对话模型本身支持联网搜索时，内置方案开箱即用；需要指定搜索服务或模型不支持联网时，可以选择本插件。网页读取可搭配 [chatluna-plugin-omreader](https://github.com/LingLambda/chatluna-plugin-omreader)。
 
 ## 支持的搜索服务
 
